@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: find-your-cot-user-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/testdb
+    username: quy
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none  # vì bạn dùng Liquibase quản lý schema
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  liquibase:
+    enabled: true
+    url: ${spring.datasource.url}
+    user: ${spring.datasource.username}
+    password: ${spring.datasource.password}
+    change-log: classpath:db/changelog/master.yml

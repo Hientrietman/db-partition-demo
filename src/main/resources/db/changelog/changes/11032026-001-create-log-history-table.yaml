@@ -1,0 +1,22 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-log-history-partition
+      author: van.qui
+      changes:
+        - sql: |
+            CREATE TABLE log_history (
+                id BIGSERIAL,
+                content VARCHAR(255),
+                created_date TIMESTAMP NOT NULL,
+                PRIMARY KEY (id, created_date)
+            ) PARTITION BY RANGE (created_date);
+
+        - sql: |
+            CREATE TABLE log_history_2026_03
+            PARTITION OF log_history
+            FOR VALUES FROM ('2026-03-01 00:00:00') TO ('2026-04-01 00:00:00');
+
+        - sql: |
+            CREATE TABLE log_history_2026_04
+            PARTITION OF log_history
+            FOR VALUES FROM ('2026-04-01 00:00:00') TO ('2026-05-01 00:00:00');
